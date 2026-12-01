@@ -9,12 +9,6 @@ import Data.Ord (Down (..))
 parse :: String -> [Int]
 parse = map read . words
 
-part1 :: [Int] -> Int
-part1 xs = sum xs -- à remplacer
-
-part2 :: [Int] -> Int
-part2 xs = length xs -- à remplacer
-
 -- Pas performant mais ok avec cette volumétrie
 frequencies :: [Int] -> [(Int, Int)]
 frequencies [] = []
