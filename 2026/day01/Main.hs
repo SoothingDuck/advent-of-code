@@ -15,9 +15,10 @@ part1 xs = sum xs -- à remplacer
 part2 :: [Int] -> Int
 part2 xs = length xs -- à remplacer
 
--- Nombre d'occurrences de chaque valeur
-frequencies :: [Int] -> Map.Map Int Int
-frequencies xs = Map.fromListWith (+) [(x, 1) | x <- xs]
+-- Pas performant mais ok avec cette volumétrie
+frequencies :: [Int] -> [(Int, Int)]
+frequencies [] = []
+frequencies (x:xs) = (x, 1 + length (filter (== x) xs)) : frequencies (filter (/= x) xs)
 
 main :: IO ()
 main = do
@@ -26,7 +27,7 @@ main = do
         [p] -> p
         _ -> "input.txt"
   xs <- parse <$> readFile path
-  let three_most_objects = take 3 (sortOn (Down . snd) (Map.toList (frequencies xs)))
+  let three_most_objects = take 3 (sortOn (Down . snd) (frequencies xs))
   putStrLn (show (foldr (*) 1 [x | (x,y)<-three_most_objects]))
-  let three_least_objects = take 3 (sortOn (snd) (Map.toList (frequencies xs)))
+  let three_least_objects = take 3 (sortOn (snd) (frequencies xs))
   putStrLn (show (foldr (*) 1 [x | (x,y)<-three_least_objects]))
